@@ -179,3 +179,48 @@ docker compose down -v
 - API auto-creates database schema on startup via `EnsureCreated`.
 - CORS is configured for Angular localhost origin.
 - Theme toggle (dark/light) is available in the navbar.
+
+## Git Workflow (Small, Clean Commits)
+
+Use small commits grouped by area so GitHub diffs stay readable.
+
+1. Check what changed:
+
+```powershell
+git status
+git diff --name-only
+```
+
+2. Commit frontend changes only:
+
+```powershell
+git add frontend/
+git commit -m "feat(frontend): improve home and repairs UI"
+```
+
+3. Commit backend/API changes only:
+
+```powershell
+git add backend/
+git commit -m "feat(api): update seeding and CORS handling"
+```
+
+4. Commit infra/docs separately:
+
+```powershell
+git add compose.yaml .dockerignore .env.example README.md run-backend.ps1
+git commit -m "chore(devops): add docker and local run improvements"
+```
+
+5. Push:
+
+```powershell
+git push
+```
+
+Recommended commit prefixes:
+
+- `feat:` new feature
+- `fix:` bug fix
+- `chore:` tooling/config/refactor without feature behavior
+- `docs:` documentation only
