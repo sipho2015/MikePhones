@@ -1,0 +1,171 @@
+<div class="home-layout">
+  <section class="hero-card">
+    <div class="hero-copy">
+      <span class="hero-badge">Premium Electronics Store</span>
+      <h1>Discover Your Next Device In A Premium Shopping Experience</h1>
+      <p>
+        Browse modern phones, laptops, and accessories. Book trusted repairs or sell your old phone with a smooth,
+        secure process.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/shop" class="btn btn-primary">Shop Now</a>
+        <a routerLink="/contact" class="btn btn-secondary">Learn More</a>
+      </div>
+
+      <div class="hero-proof">
+        <span>2,500+ happy customers</span>
+        <span>Fast support every day</span>
+        <span>Trusted local tech team</span>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img src="https://images.pexels.com/photos/1092644/pexels-photo-1092644.jpeg" alt="Premium smartphones and electronics" />
+    </div>
+  </section>
+
+  <section class="spotlight-strip">
+    @for (deal of spotlightDeals; track deal.title) {
+      <article class="spotlight-card">
+        <span class="deal-badge">{{ deal.badge }}</span>
+        <h3>{{ deal.title }}</h3>
+        <p>{{ deal.description }}</p>
+        <a [routerLink]="deal.route">{{ deal.cta }}</a>
+      </article>
+    }
+  </section>
+
+  <section class="home-section" id="featured-products">
+    <header class="section-header">
+      <div>
+        <span class="section-kicker">Featured Products</span>
+        <h2>Top Picks For Phones & Electronics</h2>
+      </div>
+      <a routerLink="/shop" class="section-link">View all products</a>
+    </header>
+
+    @if (loading()) {
+      <p class="state-text">Loading products...</p>
+    } @else if (featuredProducts().length === 0) {
+      <p class="state-text">No featured products available right now.</p>
+    } @else {
+      <div class="product-grid">
+        @for (product of featuredProducts(); track product.id) {
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img [src]="product.images[0]?.imageUrl || 'https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg'" [alt]="product.name" />
+            </div>
+            <p class="product-category">{{ product.categoryName }}</p>
+            <h3>{{ product.name }}</h3>
+            <p class="product-price">{{ product.price | currency:'USD':'symbol':'1.0-0' }}</p>
+            <button type="button" class="btn btn-primary" (click)="addToCart(product)">Add to Cart</button>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="home-section" id="categories">
+    <header class="section-header">
+      <div>
+        <span class="section-kicker">Shop By Category</span>
+        <h2>Find What You Need Faster</h2>
+      </div>
+    </header>
+
+    <div class="category-grid">
+      @for (category of categories; track category.title) {
+        <article class="category-card">
+          <div>
+            <h3>{{ category.title }}</h3>
+            <p>{{ category.description }}</p>
+            <a [routerLink]="category.route">{{ category.linkLabel }}</a>
+          </div>
+          <img [src]="category.imageUrl" [alt]="category.title" />
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="home-section features" id="features">
+    <div class="features-head">
+      <span class="section-kicker">Service Benefits</span>
+      <h2>Experience Streamlined Shopping</h2>
+      <p>Fast delivery, flexible pickup, and trusted warranty support for confident buying.</p>
+    </div>
+
+    <div class="feature-grid">
+      @for (feature of shoppingFeatures; track feature.title; let idx = $index) {
+        <article class="feature-card">
+          <div class="feature-icon">
+            @switch (idx) {
+              @case (0) {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7h12v7H3z M15 10h3l3 3v1h-6" />
+                  <circle cx="7" cy="18" r="2" />
+                  <circle cx="17" cy="18" r="2" />
+                </svg>
+              }
+              @case (1) {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 6h16 M6 6v13h12V6 M9 10h6 M9 14h6" />
+                </svg>
+              }
+              @default {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              }
+            }
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="home-section testimonials">
+    <div class="features-head">
+      <span class="section-kicker">Customer Feedback</span>
+      <h2>Loved By Customers Across Victoria Falls</h2>
+      <p>Real stories from buyers, repair customers, and trade-in clients.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      @for (item of customerReviews; track item.name) {
+        <article class="testimonial-card">
+          <p>"{{ item.review }}"</p>
+          <strong>{{ item.name }}</strong>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="home-section why-choose" id="why-choose">
+    <div class="why-copy">
+      <span class="section-kicker">Why Choose Us</span>
+      <h2>Built For Reliable Service And Premium Devices</h2>
+      <p>
+        MikePhones combines expert support, premium inventory, and responsive customer care in one modern platform.
+      </p>
+
+      <div class="why-points">
+        @for (point of whyChooseUs; track point.title) {
+          <article>
+            <span class="point-icon" aria-hidden="true"></span>
+            <div>
+              <h3>{{ point.title }}</h3>
+              <p>{{ point.description }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+    <div class="why-media">
+      <img src="https://images.pexels.com/photos/163117/smartphone-android-apps-mobile-phone-163117.jpeg" alt="Modern phone collection" />
+    </div>
+  </section>
+</div>

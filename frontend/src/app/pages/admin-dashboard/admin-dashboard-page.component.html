@@ -1,0 +1,242 @@
+<section class="admin-shell">
+  <header>
+    <h1>Admin Dashboard</h1>
+    <p>Manage products, categories, orders, repairs, sell requests, and notifications.</p>
+  </header>
+
+  @if (!isAdmin()) {
+    <form class="login-card" [formGroup]="loginForm" (ngSubmit)="login()">
+      <h2>Admin Login</h2>
+      <label>
+        Email
+        <input type="email" formControlName="email" />
+      </label>
+      <label>
+        Password
+        <input type="password" formControlName="password" />
+      </label>
+      <button class="btn btn-primary" type="submit">Login</button>
+      @if (authError()) {
+        <p class="error">{{ authError() }}</p>
+      }
+      <small>Default seed admin: admin@mikephones.com / Admin@12345</small>
+    </form>
+  } @else {
+    <div class="top-row">
+      @if (stats(); as dashboardStats) {
+        <div class="stats-grid">
+          <article><span>Products</span><strong>{{ dashboardStats.totalProducts }}</strong></article>
+          <article><span>Orders</span><strong>{{ dashboardStats.totalOrders }}</strong></article>
+          <article><span>New Repairs</span><strong>{{ dashboardStats.newRepairRequests }}</strong></article>
+          <article><span>New Sell Requests</span><strong>{{ dashboardStats.newSellRequests }}</strong></article>
+          <article><span>Revenue</span><strong>{{ dashboardStats.revenueTotal | currency:'USD':'symbol':'1.0-0' }}</strong></article>
+        </div>
+      }
+      <button type="button" class="btn btn-ghost" (click)="logout()">Logout</button>
+    </div>
+
+    <nav class="tabs">
+      <button [class.active]="activeTab() === 'products'" (click)="setTab('products')">Products</button>
+      <button [class.active]="activeTab() === 'categories'" (click)="setTab('categories')">Categories</button>
+      <button [class.active]="activeTab() === 'orders'" (click)="setTab('orders')">Orders</button>
+      <button [class.active]="activeTab() === 'repairs'" (click)="setTab('repairs')">Repairs</button>
+      <button [class.active]="activeTab() === 'sell'" (click)="setTab('sell')">Sell Requests</button>
+      <button [class.active]="activeTab() === 'notifications'" (click)="setTab('notifications')">Notifications</button>
+    </nav>
+
+    @if (loading()) {
+      <p class="loading">Loading admin data...</p>
+    }
+
+    @if (activeTab() === 'products') {
+      <section class="panel two-col">
+        <form [formGroup]="productForm" (ngSubmit)="submitProduct()" class="form-panel">
+          <h2>{{ editingProductId() ? 'Edit Product' : 'Add Product' }}</h2>
+          <label>Name <input type="text" formControlName="name" /></label>
+          <label>Brand <input type="text" formControlName="brand" /></label>
+          <label>Price <input type="number" formControlName="price" min="1" /></label>
+          <label>Stock <input type="number" formControlName="stockQuantity" min="0" /></label>
+          <label>Category
+            <select formControlName="categoryId">
+              <option [ngValue]="0">Select category</option>
+              @for (category of categories(); track category.id) {
+                <option [ngValue]="category.id">{{ category.name }}</option>
+              }
+            </select>
+          </label>
+          <label class="full-width">Description <textarea rows="3" formControlName="description"></textarea></label>
+          <label class="full-width">Image URLs (newline or comma separated)
+            <textarea rows="3" formControlName="imageUrlsText"></textarea>
+          </label>
+          <label class="check"><input type="checkbox" formControlName="isFeatured" /> Featured</label>
+          <label class="check"><input type="checkbox" formControlName="isActive" /> Active</label>
+          <div class="actions full-width">
+            <button class="btn btn-primary" type="submit">{{ editingProductId() ? 'Update Product' : 'Add Product' }}</button>
+            @if (editingProductId()) {
+              <button class="btn btn-ghost" type="button" (click)="resetProductForm()">Cancel</button>
+            }
+          </div>
+        </form>
+
+        <div class="table-panel">
+          <h2>Products</h2>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              @for (product of products(); track product.id) {
+                <tr>
+                  <td>{{ product.name }}</td>
+                  <td>{{ product.price | currency:'USD':'symbol':'1.0-0' }}</td>
+                  <td>{{ product.stockQuantity }}</td>
+                  <td class="action-row">
+                    <button type="button" (click)="editProduct(product)">Edit</button>
+                    <button type="button" (click)="deleteProduct(product.id)">Delete</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+
+    @if (activeTab() === 'categories') {
+      <section class="panel two-col">
+        <form [formGroup]="categoryForm" (ngSubmit)="submitCategory()" class="form-panel">
+          <h2>Add Category</h2>
+          <label>Name <input type="text" formControlName="name" /></label>
+          <label>Description <textarea rows="3" formControlName="description"></textarea></label>
+          <label class="check"><input type="checkbox" formControlName="isActive" /> Active</label>
+          <button class="btn btn-primary" type="submit">Add Category</button>
+        </form>
+
+        <div class="table-panel">
+          <h2>Category List</h2>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              @for (category of categories(); track category.id) {
+                <tr>
+                  <td>{{ category.name }}</td>
+                  <td>{{ category.isActive ? 'Active' : 'Inactive' }}</td>
+                  <td><button type="button" (click)="deleteCategory(category.id)">Delete</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+
+    @if (activeTab() === 'orders') {
+      <section class="panel table-panel">
+        <h2>Orders</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th><th>Update</th></tr>
+          </thead>
+          <tbody>
+            @for (order of orders(); track order.id) {
+              <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.customerName }}</td>
+                <td>{{ order.totalAmount | currency:'USD':'symbol':'1.0-0' }}</td>
+                <td>{{ order.status }}</td>
+                <td>
+                  <select #orderStatus>
+                    @for (status of orderStatuses; track status) {
+                      <option [selected]="status === order.status">{{ status }}</option>
+                    }
+                  </select>
+                  <button type="button" (click)="updateOrderStatus(order.id, orderStatus.value)">Save</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    }
+
+    @if (activeTab() === 'repairs') {
+      <section class="panel table-panel">
+        <h2>Repair Requests</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Customer</th><th>Device</th><th>Service</th><th>Status</th><th>Update</th></tr>
+          </thead>
+          <tbody>
+            @for (repair of repairs(); track repair.id) {
+              <tr>
+                <td>{{ repair.id }}</td>
+                <td>{{ repair.customerName }}</td>
+                <td>{{ repair.phoneBrand }} {{ repair.phoneModel }}</td>
+                <td>{{ repair.repairService }}</td>
+                <td>{{ repair.status }}</td>
+                <td>
+                  <select #repairStatus>
+                    @for (status of requestStatuses; track status) {
+                      <option [selected]="status === repair.status">{{ status }}</option>
+                    }
+                  </select>
+                  <button type="button" (click)="updateRepairStatus(repair.id, repairStatus.value)">Save</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    }
+
+    @if (activeTab() === 'sell') {
+      <section class="panel table-panel">
+        <h2>Phone Sell Requests</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Customer</th><th>Device</th><th>Expected Price</th><th>Status</th><th>Update</th></tr>
+          </thead>
+          <tbody>
+            @for (request of sellRequests(); track request.id) {
+              <tr>
+                <td>{{ request.id }}</td>
+                <td>{{ request.customerName }}</td>
+                <td>{{ request.phoneBrand }} {{ request.phoneModel }} ({{ request.storageSize }})</td>
+                <td>{{ request.expectedPrice | currency:'USD':'symbol':'1.0-0' }}</td>
+                <td>{{ request.status }}</td>
+                <td>
+                  <select #sellStatus>
+                    @for (status of requestStatuses; track status) {
+                      <option [selected]="status === request.status">{{ status }}</option>
+                    }
+                  </select>
+                  <button type="button" (click)="updateSellStatus(request.id, sellStatus.value)">Save</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    }
+
+    @if (activeTab() === 'notifications') {
+      <section class="panel notifications">
+        <h2>Admin Notifications</h2>
+        @for (notification of notifications(); track notification.id) {
+          <article [class.read]="notification.isRead">
+            <header>
+              <strong>{{ notification.title }}</strong>
+              <small>{{ notification.createdAtUtc | date:'medium' }}</small>
+            </header>
+            <p>{{ notification.message }}</p>
+            @if (!notification.isRead) {
+              <button type="button" (click)="markNotificationRead(notification.id)">Mark Read</button>
+            }
+          </article>
+        }
+      </section>
+    }
+  }
+</section>

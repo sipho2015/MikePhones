@@ -1,0 +1,99 @@
+.about-shell {
+  gap: 1.25rem;
+}
+
+.about-hero {
+  padding: clamp(1.3rem, 3.4vw, 2.5rem);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.about-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3rem);
+  line-height: 1.06;
+}
+
+.about-hero p {
+  margin: 0;
+  color: var(--muted-text);
+  max-width: 64ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.block {
+  padding: 1.15rem;
+}
+
+.block h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+}
+
+.block p {
+  margin: 0.7rem 0 0;
+  color: var(--muted-text);
+}
+
+.block ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1rem;
+  color: var(--muted-text);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.commitment {
+  padding: 1.15rem;
+}
+
+.commitment h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+}
+
+.points {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.points article {
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+  padding: 0.9rem;
+}
+
+.points h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.points p {
+  margin: 0.45rem 0 0;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 920px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .points {
+    grid-template-columns: 1fr;
+  }
+}

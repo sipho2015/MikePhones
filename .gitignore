@@ -1,0 +1,22 @@
+# Root caches and local tooling folders
+.dotnet/
+.nuget/
+.npm-cache/
+.tmp/
+.env
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Backend build output
+backend/**/bin/
+backend/**/obj/
+
+# Frontend generated output
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/

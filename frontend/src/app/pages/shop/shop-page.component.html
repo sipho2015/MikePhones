@@ -1,0 +1,116 @@
+<section class="page-shell shop-shell">
+  <header class="shop-header panel">
+    <div>
+      <span class="badge-soft">Shop</span>
+      <h1>Phones, Laptops, Accessories</h1>
+      <p>Filter quickly, compare prices, and add to cart in seconds.</p>
+    </div>
+    <a routerLink="/cart" class="btn btn-secondary">Go To Cart</a>
+  </header>
+
+  <section class="filters panel">
+    <label>
+      Search Products
+      <input
+        type="search"
+        placeholder="Type phone, brand, gadget..."
+        [(ngModel)]="search"
+        (keyup.enter)="loadProducts(1)"
+      />
+    </label>
+
+    <label>
+      Sort Results
+      <select [(ngModel)]="sortBy" (change)="updateSort()">
+        <option value="popularity">Popularity</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+
+    <button type="button" class="btn btn-primary" (click)="loadProducts(1)">Apply Filters</button>
+  </section>
+
+  <div class="category-strip">
+    <button
+      type="button"
+      [ngClass]="{ active: !selectedCategoryId }"
+      (click)="resetFilters()">
+      All
+    </button>
+
+    @for (category of categories(); track category.id) {
+      <button
+        type="button"
+        [ngClass]="{ active: selectedCategoryId === category.id }"
+        (click)="filterByCategory(category.id)">
+        {{ category.name }}
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="loading">Loading products...</p>
+  } @else {
+    @if (errorMessage()) {
+      <section class="empty-state panel">
+        <h3>Products Could Not Be Loaded</h3>
+        <p>{{ errorMessage() }}</p>
+        <button type="button" class="btn btn-primary" (click)="loadProducts(1)">Try Again</button>
+      </section>
+    } @else if (products().length === 0) {
+      <section class="empty-state panel">
+        <h3>No Products Found</h3>
+        <p>Try another category or clear search filters.</p>
+        <button type="button" class="btn btn-secondary" (click)="resetFilters()">Reset Filters</button>
+      </section>
+    } @else {
+      <div class="product-grid">
+        @for (product of products(); track product.id) {
+          <article class="product-card panel">
+            <div class="image-wrap">
+              <img [src]="product.images[0]?.imageUrl || 'https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg'" [alt]="product.name" />
+              <span class="stock-pill" [ngClass]="{ out: !product.inStock }">{{ product.inStock ? 'In stock' : 'Out of stock' }}</span>
+            </div>
+
+            <div class="details">
+              <p class="meta">{{ product.brand }} | {{ product.categoryName }}</p>
+              <h3>{{ product.name }}</h3>
+              <p class="description">{{ product.description }}</p>
+              <p class="rating">Rating {{ product.rating }} ({{ product.ratingCount }})</p>
+
+              <div class="price-row">
+                <strong>{{ product.price | currency:'USD':'symbol':'1.0-0' }}</strong>
+                <button type="button" class="btn btn-primary" [disabled]="!product.inStock" (click)="addToCart(product)">Add to Cart</button>
+              </div>
+
+              <button type="button" class="rate-toggle" (click)="toggleRating(product.id)">Add Rating</button>
+
+              @if (ratingForm[product.id]?.open) {
+                <div class="rating-form">
+                  <input type="text" placeholder="Your name" [(ngModel)]="ratingForm[product.id].reviewerName" />
+                  <select [(ngModel)]="ratingForm[product.id].rating">
+                    <option [ngValue]="5">5 stars</option>
+                    <option [ngValue]="4">4 stars</option>
+                    <option [ngValue]="3">3 stars</option>
+                    <option [ngValue]="2">2 stars</option>
+                    <option [ngValue]="1">1 star</option>
+                  </select>
+                  <textarea rows="2" placeholder="Comment (optional)" [(ngModel)]="ratingForm[product.id].comment"></textarea>
+                  <button type="button" class="btn btn-secondary" (click)="submitRating(product.id)">Submit Rating</button>
+                </div>
+              }
+            </div>
+          </article>
+        }
+      </div>
+
+      <footer class="pagination panel">
+        <button type="button" (click)="prevPage()" [disabled]="currentPage() <= 1">Previous</button>
+        <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+        <button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalPages()">Next</button>
+      </footer>
+    }
+  }
+</section>

@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-display: 'Inter', 'Segoe UI', sans-serif;
+
+  --bg: #f5f7fb;
+  --bg-elevated: #edf2ff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-glass: #ffffff;
+
+  --text: #1f2937;
+  --muted-text: #6b7280;
+
+  --brand: #2f5bff;
+  --brand-strong: #2346d6;
+  --brand-soft: #6f8fff;
+  --highlight: #2f5bff;
+
+  --border-color: rgba(15, 23, 42, 0.1);
+  --ring-color: rgba(47, 91, 255, 0.26);
+
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+
+  --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.05);
+  --shadow-strong: 0 18px 32px rgba(0, 0, 0, 0.12);
+}
+
+body.theme-dark {
+  --bg: #111827;
+  --bg-elevated: #1f2937;
+  --surface: #1a2434;
+  --surface-raised: #202d40;
+  --surface-glass: #1a2434;
+
+  --text: #f9fafb;
+  --muted-text: #c5cede;
+
+  --brand: #6991ff;
+  --brand-strong: #89a8ff;
+  --brand-soft: #8eaaff;
+  --highlight: #6991ff;
+
+  --border-color: rgba(148, 163, 184, 0.25);
+  --ring-color: rgba(105, 145, 255, 0.45);
+
+  --shadow-soft: 0 12px 26px rgba(2, 8, 23, 0.34);
+  --shadow-strong: 0 20px 36px rgba(2, 8, 23, 0.52);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.page-shell {
+  display: grid;
+  gap: 1.35rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn {
+  border: 0;
+  border-radius: 0.78rem;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  line-height: 1;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease, background-color 0.22s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: var(--brand);
+  box-shadow: 0 12px 24px rgba(47, 91, 255, 0.3);
+}
+
+.btn-secondary {
+  color: var(--brand);
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+}
+
+.btn-ghost {
+  color: var(--text);
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.72rem 0.86rem;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--ring-color);
+  border-color: color-mix(in srgb, var(--brand) 60%, var(--border-color));
+}
+
+::placeholder {
+  color: color-mix(in srgb, var(--muted-text) 78%, transparent);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.15rem;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2rem);
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted-text);
+}
+
+.section-head a {
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(47, 91, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(47, 91, 255, 0.08);
+  color: var(--brand-strong);
+  padding: 0.28rem 0.74rem;
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

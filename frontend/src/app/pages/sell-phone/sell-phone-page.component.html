@@ -1,0 +1,102 @@
+<section class="page-shell sell-shell">
+  <header class="intro panel">
+    <div>
+      <span class="badge-soft">Trade-In</span>
+      <h1>Sell Your Phone To MikePhones</h1>
+      <p>Send us your device details and get a fair, quick offer.</p>
+    </div>
+    <div class="intro-note">Instant review by our buy-back team</div>
+  </header>
+
+  <div class="layout">
+    <aside class="tips panel">
+      <h2>Tips For Better Offers</h2>
+      <ul>
+        <li>Upload clear photos from multiple angles.</li>
+        <li>Include battery health and storage details.</li>
+        <li>Mention accessories and original packaging.</li>
+        <li>Be transparent about scratches or damage.</li>
+      </ul>
+    </aside>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="sell-form panel">
+      <label>
+        Full Name
+        <input type="text" formControlName="customerName" placeholder="Your full name" />
+      </label>
+
+      <label>
+        Phone Number
+        <input type="tel" formControlName="customerPhone" placeholder="e.g. +27 71 123 4567" />
+      </label>
+
+      <label>
+        Email
+        <input type="email" formControlName="customerEmail" placeholder="you@email.com" />
+      </label>
+
+      <label>
+        Brand
+        <input type="text" formControlName="phoneBrand" placeholder="Apple, Samsung, Xiaomi..." />
+      </label>
+
+      <label>
+        Model
+        <input type="text" formControlName="phoneModel" placeholder="e.g. iPhone 16 Pro" />
+      </label>
+
+      <label>
+        Storage
+        <select formControlName="storageSize">
+          <option value="">Select storage</option>
+          <option>64GB</option>
+          <option>128GB</option>
+          <option>256GB</option>
+          <option>512GB</option>
+          <option>1TB</option>
+        </select>
+      </label>
+
+      <label>
+        Condition
+        <select formControlName="condition">
+          <option>Excellent</option>
+          <option>Good</option>
+          <option>Fair</option>
+          <option>Damaged</option>
+        </select>
+      </label>
+
+      <label>
+        Expected Price
+        <input type="number" formControlName="expectedPrice" min="1" />
+      </label>
+
+      <label class="full-width upload">
+        Upload Phone Images (up to 5)
+        <input type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+      </label>
+
+      @if (imagePreviews().length) {
+        <div class="image-preview full-width">
+          @for (image of imagePreviews(); track image) {
+            <img [src]="image" alt="Phone preview" />
+          }
+        </div>
+      }
+
+      <label class="full-width">
+        Additional Notes
+        <textarea rows="4" formControlName="additionalNotes" placeholder="Mention accessories, battery health, scratches, etc."></textarea>
+      </label>
+
+      <button class="btn btn-primary full-width" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Submitting...' : 'Send Sell Request' }}
+      </button>
+
+      @if (submitted()) {
+        <p class="success full-width">Request submitted. Our team will contact you with an offer.</p>
+      }
+    </form>
+  </div>
+</section>

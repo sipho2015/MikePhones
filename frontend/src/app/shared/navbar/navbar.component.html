@@ -1,0 +1,47 @@
+<header class="site-header">
+  <nav class="nav-shell">
+    <a class="logo" routerLink="/" (click)="closeMobileMenu()">
+      @if (showLogoImage()) {
+        <img class="logo-image" [src]="logoSrc()" [alt]="shopName + ' logo'" (load)="onLogoLoad()" (error)="onLogoError()" />
+      } @else {
+        <span class="logo-fallback">MP</span>
+      }
+      <div class="logo-copy">
+        <strong>{{ shopName }}</strong>
+        <small>Premium Electronics</small>
+      </div>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Toggle menu" [attr.aria-expanded]="mobileOpen()" (click)="toggleMobileMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-links" [class.open]="mobileOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()">Home</a>
+      <a routerLink="/shop" routerLinkActive="active" (click)="closeMobileMenu()">Products</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">Find Us</a>
+      <a routerLink="/repairs" routerLinkActive="active" (click)="closeMobileMenu()">Repairs</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">About</a>
+      @if (isAdmin()) {
+        <a routerLink="/admin" routerLinkActive="active" (click)="closeMobileMenu()">Admin</a>
+      }
+    </div>
+
+    <div class="actions" [class.open]="mobileOpen()">
+      <a routerLink="/cart" class="cart-link" (click)="closeMobileMenu()" aria-label="Open cart">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="badge">{{ cartCount() }}</span>
+      </a>
+
+      <button type="button" class="theme-toggle" (click)="toggleTheme()">
+        {{ isDarkTheme ? 'Light' : 'Dark' }}
+      </button>
+      <a routerLink="/shop" class="btn btn-primary nav-cta" (click)="closeMobileMenu()">Shop Now</a>
+      @if (currentUser(); as user) {
+        <button type="button" class="auth-button" (click)="logout()">Logout {{ user.fullName.split(' ')[0] }}</button>
+      }
+    </div>
+  </nav>
+</header>
