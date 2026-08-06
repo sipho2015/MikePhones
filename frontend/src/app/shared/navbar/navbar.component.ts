@@ -1,10 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnDestroy, Output, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { CartService } from '../../core/services/cart.service';
-import { AuthService } from '../../core/services/auth.service';
-import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-navbar',
@@ -14,16 +10,8 @@ import { environment } from '../../../environments/environment';
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent implements OnDestroy {
-  @Input() isDarkTheme = false;
-  @Output() themeToggle = new EventEmitter<void>();
-
-  private readonly cart = inject(CartService);
-  private readonly auth = inject(AuthService);
-
   protected readonly mobileOpen = signal(false);
-  protected readonly cartCount = computed(() => this.cart.totalItems());
-  protected readonly currentUser = toSignal(this.auth.user$, { initialValue: null });
-  protected readonly shopName = environment.shopName;
+  protected readonly shopName = 'MikePhones Electronics';
   protected readonly logoSrc = signal('/mikephones-logo.png');
   protected readonly showLogoImage = signal(true);
   private readonly logoCandidates = ['/mikephones-logo.png', '/mikephones-logo.jpg', '/mikephones-logo.webp'];
@@ -35,19 +23,6 @@ export class NavbarComponent implements OnDestroy {
 
   protected closeMobileMenu(): void {
     this.mobileOpen.set(false);
-  }
-
-  protected logout(): void {
-    this.auth.logout();
-    this.closeMobileMenu();
-  }
-
-  protected isAdmin(): boolean {
-    return this.auth.isAdmin();
-  }
-
-  protected toggleTheme(): void {
-    this.themeToggle.emit();
   }
 
   protected onLogoLoad(): void {

@@ -1,9 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { StoreApiService } from '../../core/services/store-api.service';
-import { CartService } from '../../core/services/cart.service';
-import { Product } from '../../models/store.models';
+import { catalogueProducts } from '../../data/catalogue';
 
 @Component({
   selector: 'app-home-page',
@@ -12,13 +10,8 @@ import { Product } from '../../models/store.models';
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss'
 })
-export class HomePageComponent implements OnInit {
-  private readonly api = inject(StoreApiService);
-  private readonly cart = inject(CartService);
-  private readonly showcaseCount = 8;
-
-  protected readonly featuredProducts = signal<Product[]>([]);
-  protected readonly loading = signal(true);
+export class HomePageComponent {
+  protected readonly featuredProducts = catalogueProducts.filter((product) => product.featured);
   protected readonly spotlightDeals = [
     {
       badge: 'Limited Today',
@@ -111,59 +104,4 @@ export class HomePageComponent implements OnInit {
     }
   ];
 
-  ngOnInit(): void {
-    this.loadShowcaseProducts();
-  }
-
-  protected addToCart(product: Product): void {
-    this.cart.addToCart(product, 1);
-  }
-
-  private loadShowcaseProducts(): void {
-    this.api.getFeaturedProducts(this.showcaseCount).subscribe({
-      next: (featuredProducts) => {
-        if (featuredProducts.length >= this.showcaseCount) {
-          this.featuredProducts.set(featuredProducts.slice(0, this.showcaseCount));
-          this.loading.set(false);
-          return;
-        }
-
-        this.api.getProducts({ pageNumber: 1, pageSize: 24, sortBy: 'popularity' }).subscribe({
-          next: (catalog) => {
-            const merged: Product[] = [];
-            const seen = new Set<number>();
-
-            for (const product of [...featuredProducts, ...catalog.items]) {
-              if (seen.has(product.id)) {
-                continue;
-              }
-
-              seen.add(product.id);
-              merged.push(product);
-
-              if (merged.length >= this.showcaseCount) {
-                break;
-              }
-            }
-
-            this.featuredProducts.set(merged);
-            this.loading.set(false);
-          },
-          error: () => {
-            this.featuredProducts.set(featuredProducts);
-            this.loading.set(false);
-          }
-        });
-      },
-      error: () => {
-        this.api.getProducts({ pageNumber: 1, pageSize: this.showcaseCount, sortBy: 'popularity' }).subscribe({
-          next: (catalog) => {
-            this.featuredProducts.set(catalog.items.slice(0, this.showcaseCount));
-            this.loading.set(false);
-          },
-          error: () => this.loading.set(false)
-        });
-      }
-    });
-  }
 }

@@ -59,7 +59,7 @@
 
 .logo-copy strong {
   font-size: 0.98rem;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .logo-copy small {
@@ -97,9 +97,7 @@
   gap: 0.6rem;
 }
 
-.theme-toggle,
-.cart-link,
-.auth-button {
+.theme-toggle {
   border: 1px solid rgba(15, 23, 42, 0.1);
   background: #ffffff;
   color: var(--text);
@@ -113,35 +111,10 @@
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.theme-toggle:hover,
-.cart-link:hover,
-.auth-button:hover {
+.theme-toggle:hover {
   border-color: rgba(47, 91, 255, 0.3);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
   transform: translateY(-2px);
-}
-
-.cart-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.65rem;
-}
-
-.cart-icon {
-  font-size: 1rem;
-}
-
-.badge {
-  min-width: 1.34rem;
-  height: 1.34rem;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: var(--brand, #2f5bff);
-  color: #ffffff;
 }
 
 .nav-cta {

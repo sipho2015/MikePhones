@@ -1,22 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 :root {
-  --font-body: 'Inter', 'Segoe UI', sans-serif;
-  --font-display: 'Inter', 'Segoe UI', sans-serif;
+  --font-body: 'Montserrat', Arial, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
 
-  --bg: #f5f7fb;
-  --bg-elevated: #edf2ff;
-  --surface: #ffffff;
+  --bg: #f7f4ed;
+  --bg-elevated: #ece6d9;
+  --surface: #fffdf8;
   --surface-raised: #ffffff;
   --surface-glass: #ffffff;
 
-  --text: #1f2937;
-  --muted-text: #6b7280;
+  --text: #23352d;
+  --muted-text: #6d746b;
 
-  --brand: #2f5bff;
-  --brand-strong: #2346d6;
-  --brand-soft: #6f8fff;
-  --highlight: #2f5bff;
+  --brand: #365d4a;
+  --brand-strong: #244235;
+  --brand-soft: #71917c;
+  --highlight: #b9874e;
+  --cta: #365d4a;
+  --cta-strong: #244235;
 
   --border-color: rgba(15, 23, 42, 0.1);
   --ring-color: rgba(47, 91, 255, 0.26);
@@ -44,6 +44,8 @@ body.theme-dark {
   --brand-strong: #89a8ff;
   --brand-soft: #8eaaff;
   --highlight: #6991ff;
+  --cta: #fb923c;
+  --cta-strong: #fdba74;
 
   --border-color: rgba(148, 163, 184, 0.25);
   --ring-color: rgba(105, 145, 255, 0.45);
@@ -80,9 +82,10 @@ h4,
 h5,
 h6 {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--text);
   margin: 0;
+  font-weight: 500;
 }
 
 a {
@@ -104,11 +107,13 @@ a {
 
 .btn {
   border: 0;
-  border-radius: 0.78rem;
+  border-radius: 0;
   padding: 0.75rem 1.5rem;
   font: inherit;
   font-size: 0.94rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -128,8 +133,13 @@ a {
 
 .btn-primary {
   color: #ffffff;
-  background: var(--brand);
-  box-shadow: 0 12px 24px rgba(47, 91, 255, 0.3);
+  background: linear-gradient(135deg, var(--cta), var(--cta-strong));
+  box-shadow: 0 12px 24px rgba(249, 115, 22, 0.32);
+}
+
+.btn-primary:hover {
+  filter: saturate(1.06) brightness(1.02);
+  box-shadow: 0 16px 30px rgba(249, 115, 22, 0.38);
 }
 
 .btn-secondary {

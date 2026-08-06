@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-footer',
@@ -11,5 +10,5 @@ import { environment } from '../../../environments/environment';
 })
 export class FooterComponent {
   protected readonly year = new Date().getFullYear();
-  protected readonly shopName = environment.shopName;
+  protected readonly shopName = 'MikePhones Electronics';
 }

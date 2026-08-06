@@ -27,14 +27,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/sell-phone/sell-phone-page.component').then((m) => m.SellPhonePageComponent)
   },
   {
-    path: 'cart',
-    loadComponent: () => import('./pages/cart/cart-page.component').then((m) => m.CartPageComponent)
-  },
-  {
-    path: 'admin',
-    loadComponent: () => import('./pages/admin-dashboard/admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent)
-  },
-  {
     path: 'contact',
     loadComponent: () => import('./pages/contact/contact-page.component').then((m) => m.ContactPageComponent)
   },

@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-whatsapp-fab',
@@ -8,5 +7,5 @@ import { environment } from '../../../environments/environment';
   styleUrl: './whatsapp-fab.component.scss'
 })
 export class WhatsAppFabComponent {
-  protected readonly whatsappUrl = `https://wa.me/${environment.whatsappNumber.replace(/[^0-9]/g, '')}`;
+  protected readonly whatsappUrl = 'https://wa.me/263789652298';
 }
